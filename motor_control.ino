@@ -1,4 +1,24 @@
+#include <WiFi.h>
+#include "FirebaseESP32.h"
 
+/* ------------ USER CONFIGURATION ------------ */
+#define WIFI_SSID       "YOUR_WIFI_NAME"
+#define WIFI_PASSWORD   "YOUR_WIFI_PASSWORD"
+
+#define FIREBASE_HOST   "your-project-default-rtdb.firebaseio.com"  // remove https://
+#define FIREBASE_AUTH   "your_firebase_database_secret"
+/* ------------------------------------------- */
+
+FirebaseData firebaseData;
+
+#define DEVICE_PIN 13     // Relay / Motor / LED pin
+#define STATUS_LED 2      // Onboard LED
+
+void setup() {
+  pinMode(DEVICE_PIN, OUTPUT);
+  pinMode(STATUS_LED, OUTPUT);
+
+  Serial.begin(115200);
 
   /* -------- WiFi Connection -------- */
   WiFi.begin(WIFI_SSID, WIFI_PASSWORD);
